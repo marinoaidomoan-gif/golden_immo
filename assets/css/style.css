@@ -1,0 +1,908 @@
+/* ============================================================
+   GOLDEN IMMO — Feuille de styles principale
+   assets/css/style.css
+   ============================================================ */
+
+/* ============================================================
+   VARIABLES GLOBALES
+   ============================================================ */
+:root {
+    /* Couleurs */
+    --primaire          : #C9A84C;        /* Doré */
+    --primaire-fonce    : #A67C35;        /* Doré foncé */
+    --secondaire        : #1A1A1A;        /* Noir */
+    --danger            : #E74C3C;        /* Rouge */
+    --succes            : #2ECC71;        /* Vert */
+    --avertissement     : #F39C12;        /* Orange */
+    --info              : #3498DB;        /* Bleu */
+    --clair             : #F5F5F5;        /* Gris clair */
+    --blanc             : #FFFFFF;        /* Blanc */
+    --texte             : #333333;        /* Texte principal */
+    --texte-secondaire  : #777777;        /* Texte secondaire */
+    --bordure           : #E0E0E0;        /* Bordures */
+
+    /* Typographie */
+    --police            : 'Segoe UI', sans-serif;
+    --taille-police     : 16px;
+
+    /* Espacement */
+    --rayon             : 8px;
+    --ombre             : 0 2px 10px rgba(0, 0, 0, 0.1);
+    --ombre-forte       : 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+* {
+    margin          : 0;
+    padding         : 0;
+    box-sizing      : border-box;
+}
+
+html {
+    scroll-behavior : smooth;   /* Défilement fluide entre sections */
+}
+
+body {
+    font-family     : var(--police);
+    font-size       : var(--taille-police);
+    color           : var(--texte);
+    background-color: var(--clair);
+    line-height     : 1.6;
+}
+
+a {
+    text-decoration : none;
+    color           : var(--primaire);
+    transition      : color 0.3s;
+}
+
+a:hover {
+    color           : var(--primaire-fonce);
+}
+
+img {
+    max-width       : 100%;
+    display         : block;
+}
+
+/* ============================================================
+   BOUTONS
+   ============================================================ */
+.bouton {
+    display         : inline-block;
+    padding         : 10px 24px;
+    border-radius   : var(--rayon);
+    border          : none;
+    cursor          : pointer;
+    font-size       : 15px;
+    font-family     : var(--police);
+    transition      : background-color 0.3s, transform 0.2s;
+}
+
+.bouton:hover {
+    transform       : translateY(-2px);
+}
+
+.bouton-primaire {
+    background-color: var(--primaire);
+    color           : var(--blanc);
+}
+
+.bouton-primaire:hover {
+    background-color: var(--primaire-fonce);
+    color           : var(--blanc);
+}
+
+.bouton-secondaire {
+    background-color: var(--secondaire);
+    color           : var(--blanc);
+}
+
+.bouton-secondaire:hover {
+    background-color: #333333;
+    color           : var(--blanc);
+}
+
+.bouton-contour {
+    background-color: transparent;
+    color           : var(--primaire);
+    border          : 2px solid var(--primaire);
+}
+
+.bouton-contour:hover {
+    background-color: var(--primaire);
+    color           : var(--blanc);
+}
+
+.bouton-danger {
+    background-color: var(--danger);
+    color           : var(--blanc);
+}
+
+.bouton-succes {
+    background-color: var(--succes);
+    color           : var(--blanc);
+}
+
+.bouton-plein {
+    width           : 100%;
+    text-align      : center;
+}
+
+/* ============================================================
+   CONTENEUR PRINCIPAL
+   ============================================================ */
+.conteneur {
+    max-width       : 1200px;
+    margin          : 0 auto;
+    padding         : 0 20px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.barre-navigation {
+    background-color: var(--secondaire);
+    padding         : 15px 0;
+    position        : sticky;
+    top             : 0;
+    z-index         : 1000;
+    box-shadow      : var(--ombre);
+}
+
+.barre-navigation .conteneur {
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
+}
+
+.nav-logo {
+    font-size       : 22px;
+    font-weight     : bold;
+    color           : var(--primaire);
+}
+
+.nav-logo:hover {
+    color           : var(--primaire-fonce);
+}
+
+.nav-liens {
+    display         : flex;
+    list-style      : none;
+    gap             : 25px;
+    align-items     : center;
+}
+
+.nav-liens a {
+    color           : var(--blanc);
+    font-size       : 15px;
+    transition      : color 0.3s;
+}
+
+.nav-liens a:hover {
+    color           : var(--primaire);
+}
+
+.nav-liens .bouton {
+    padding         : 8px 18px;
+    font-size       : 14px;
+}
+
+/* Menu hamburger (mobile) */
+.nav-hamburger {
+    display         : none;
+    flex-direction  : column;
+    cursor          : pointer;
+    gap             : 5px;
+}
+
+.nav-hamburger span {
+    width           : 25px;
+    height          : 3px;
+    background-color: var(--blanc);
+    border-radius   : 3px;
+    transition      : 0.3s;
+}
+
+/* ============================================================
+   SECTION HERO
+   ============================================================ */
+.hero {
+    background-color: var(--secondaire);
+    color           : var(--blanc);
+    padding         : 100px 0;
+    text-align      : center;
+}
+
+.hero-titre {
+    font-size       : 48px;
+    font-weight     : bold;
+    color           : var(--primaire);
+    margin-bottom   : 15px;
+}
+
+.hero-sous-titre {
+    font-size       : 20px;
+    color           : var(--texte-secondaire);
+    margin-bottom   : 30px;
+}
+
+.hero-boutons {
+    display         : flex;
+    gap             : 15px;
+    justify-content : center;
+    flex-wrap       : wrap;
+}
+
+/* ============================================================
+   SECTIONS GÉNÉRALES
+   ============================================================ */
+.section {
+    padding         : 70px 0;
+}
+
+.section-clair {
+    background-color: var(--blanc);
+}
+
+.section-gris {
+    background-color: var(--clair);
+}
+
+.section-titre {
+    font-size       : 32px;
+    font-weight     : bold;
+    text-align      : center;
+    margin-bottom   : 10px;
+    color           : var(--secondaire);
+}
+
+.section-sous-titre {
+    text-align      : center;
+    color           : var(--texte-secondaire);
+    margin-bottom   : 50px;
+    font-size       : 16px;
+}
+
+.separateur {
+    width           : 60px;
+    height          : 4px;
+    background-color: var(--primaire);
+    margin          : 10px auto 40px;
+    border-radius   : 2px;
+}
+
+/* ============================================================
+   SECTION À PROPOS
+   ============================================================ */
+.apropos-grille {
+    display         : grid;
+    grid-template-columns: 1fr 1fr;
+    gap             : 50px;
+    align-items     : center;
+}
+
+.apropos-texte h3 {
+    font-size       : 24px;
+    color           : var(--primaire);
+    margin-bottom   : 15px;
+}
+
+.apropos-texte p {
+    color           : var(--texte-secondaire);
+    margin-bottom   : 15px;
+    line-height     : 1.8;
+}
+
+.apropos-stats {
+    display         : grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap             : 20px;
+    margin-top      : 30px;
+}
+
+.stat-carte {
+    text-align      : center;
+    padding         : 20px;
+    background-color: var(--clair);
+    border-radius   : var(--rayon);
+    border-left     : 4px solid var(--primaire);
+}
+
+.stat-nombre {
+    font-size       : 32px;
+    font-weight     : bold;
+    color           : var(--primaire);
+}
+
+.stat-label {
+    font-size       : 13px;
+    color           : var(--texte-secondaire);
+}
+
+/* ============================================================
+   SECTION SERVICES
+   ============================================================ */
+.services-grille {
+    display         : grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap             : 30px;
+}
+
+.service-carte {
+    background-color: var(--blanc);
+    border-radius   : var(--rayon);
+    padding         : 30px;
+    text-align      : center;
+    box-shadow      : var(--ombre);
+    transition      : transform 0.3s, box-shadow 0.3s;
+    border-top      : 4px solid var(--primaire);
+}
+
+.service-carte:hover {
+    transform       : translateY(-5px);
+    box-shadow      : var(--ombre-forte);
+}
+
+.service-icone {
+    font-size       : 40px;
+    margin-bottom   : 15px;
+}
+
+.service-titre {
+    font-size       : 18px;
+    font-weight     : bold;
+    color           : var(--secondaire);
+    margin-bottom   : 10px;
+}
+
+.service-description {
+    color           : var(--texte-secondaire);
+    font-size       : 14px;
+}
+
+/* ============================================================
+   SECTION BIENS
+   ============================================================ */
+.biens-filtres {
+    display         : flex;
+    gap             : 10px;
+    justify-content : center;
+    margin-bottom   : 40px;
+    flex-wrap       : wrap;
+}
+
+.filtre-btn {
+    padding         : 8px 20px;
+    border-radius   : 25px;
+    border          : 2px solid var(--primaire);
+    background-color: transparent;
+    color           : var(--primaire);
+    cursor          : pointer;
+    font-size       : 14px;
+    transition      : 0.3s;
+}
+
+.filtre-btn:hover,
+.filtre-btn.actif {
+    background-color: var(--primaire);
+    color           : var(--blanc);
+}
+
+.biens-grille {
+    display         : grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap             : 25px;
+}
+
+.bien-carte {
+    background-color: var(--blanc);
+    border-radius   : var(--rayon);
+    overflow        : hidden;
+    box-shadow      : var(--ombre);
+    transition      : transform 0.3s, box-shadow 0.3s;
+}
+
+.bien-carte:hover {
+    transform       : translateY(-5px);
+    box-shadow      : var(--ombre-forte);
+}
+
+.bien-image {
+    width           : 100%;
+    height          : 200px;
+    object-fit      : cover;
+    background-color: var(--clair);
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    font-size       : 50px;
+}
+
+.bien-badge {
+    display         : inline-block;
+    padding         : 4px 12px;
+    border-radius   : 25px;
+    font-size       : 12px;
+    font-weight     : bold;
+    margin-bottom   : 10px;
+}
+
+.badge-location {
+    background-color: #E8F4FD;
+    color           : var(--info);
+}
+
+.badge-vente {
+    background-color: #FEF9E7;
+    color           : var(--avertissement);
+}
+
+.bien-corps {
+    padding         : 20px;
+}
+
+.bien-titre {
+    font-size       : 17px;
+    font-weight     : bold;
+    color           : var(--secondaire);
+    margin-bottom   : 8px;
+}
+
+.bien-ville {
+    color           : var(--texte-secondaire);
+    font-size       : 14px;
+    margin-bottom   : 10px;
+}
+
+.bien-infos {
+    display         : flex;
+    gap             : 15px;
+    font-size       : 13px;
+    color           : var(--texte-secondaire);
+    margin-bottom   : 15px;
+}
+
+.bien-prix {
+    font-size       : 20px;
+    font-weight     : bold;
+    color           : var(--primaire);
+    margin-bottom   : 15px;
+}
+
+/* ============================================================
+   SECTION FAQ
+   ============================================================ */
+.faq-liste {
+    max-width       : 800px;
+    margin          : 0 auto;
+}
+
+.faq-item {
+    background-color: var(--blanc);
+    border-radius   : var(--rayon);
+    margin-bottom   : 15px;
+    box-shadow      : var(--ombre);
+    overflow        : hidden;
+}
+
+.faq-question {
+    width           : 100%;
+    padding         : 20px 25px;
+    text-align      : left;
+    background-color: transparent;
+    border          : none;
+    cursor          : pointer;
+    font-size       : 16px;
+    font-weight     : bold;
+    color           : var(--secondaire);
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
+    font-family     : var(--police);
+    transition      : background-color 0.3s;
+}
+
+.faq-question:hover {
+    background-color: var(--clair);
+}
+
+.faq-question.ouvert {
+    color           : var(--primaire);
+    background-color: var(--clair);
+}
+
+.faq-icone {
+    font-size       : 20px;
+    transition      : transform 0.3s;
+}
+
+.faq-question.ouvert .faq-icone {
+    transform       : rotate(45deg);
+}
+
+.faq-reponse {
+    display         : none;
+    padding         : 0 25px 20px;
+    color           : var(--texte-secondaire);
+    line-height     : 1.8;
+    border-top      : 1px solid var(--bordure);
+}
+
+.faq-reponse.visible {
+    display         : block;
+}
+
+/* ============================================================
+   SECTION CONTACT
+   ============================================================ */
+.contact-grille {
+    display         : grid;
+    grid-template-columns: 1fr 1fr;
+    gap             : 50px;
+    align-items     : start;
+}
+
+.contact-infos h3 {
+    font-size       : 22px;
+    color           : var(--primaire);
+    margin-bottom   : 20px;
+}
+
+.contact-info-item {
+    display         : flex;
+    align-items     : center;
+    gap             : 15px;
+    margin-bottom   : 20px;
+    color           : var(--texte-secondaire);
+}
+
+.contact-info-icone {
+    font-size       : 24px;
+    width           : 40px;
+    text-align      : center;
+}
+
+.formulaire-contact {
+    background-color: var(--blanc);
+    padding         : 35px;
+    border-radius   : var(--rayon);
+    box-shadow      : var(--ombre);
+}
+
+.champ-groupe {
+    margin-bottom   : 20px;
+}
+
+.champ-groupe label {
+    display         : block;
+    margin-bottom   : 6px;
+    font-weight     : bold;
+    color           : var(--secondaire);
+    font-size       : 14px;
+}
+
+.champ-groupe input,
+.champ-groupe textarea,
+.champ-groupe select {
+    width           : 100%;
+    padding         : 12px 15px;
+    border          : 1px solid var(--bordure);
+    border-radius   : var(--rayon);
+    font-size       : 15px;
+    font-family     : var(--police);
+    color           : var(--texte);
+    background-color: var(--blanc);
+    transition      : border-color 0.3s;
+    outline         : none;
+}
+
+.champ-groupe input:focus,
+.champ-groupe textarea:focus,
+.champ-groupe select:focus {
+    border-color    : var(--primaire);
+}
+
+.champ-groupe textarea {
+    resize          : vertical;
+    min-height      : 120px;
+}
+
+/* ============================================================
+   MESSAGES ALERTE
+   ============================================================ */
+.alerte {
+    padding         : 12px 20px;
+    border-radius   : var(--rayon);
+    margin-bottom   : 20px;
+    font-size       : 14px;
+}
+
+.alerte-succes {
+    background-color: #D5F5E3;
+    color           : #1E8449;
+    border-left     : 4px solid var(--succes);
+}
+
+.alerte-danger {
+    background-color: #FADBD8;
+    color           : #922B21;
+    border-left     : 4px solid var(--danger);
+}
+
+.alerte-info {
+    background-color: #D6EAF8;
+    color           : #1A5276;
+    border-left     : 4px solid var(--info);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.pied-page {
+    background-color: var(--secondaire);
+    color           : var(--blanc);
+    padding         : 50px 0 20px;
+}
+
+.pied-grille {
+    display         : grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap             : 40px;
+    margin-bottom   : 40px;
+}
+
+.pied-logo {
+    font-size       : 22px;
+    font-weight     : bold;
+    color           : var(--primaire);
+    margin-bottom   : 15px;
+}
+
+.pied-description {
+    color           : var(--texte-secondaire);
+    font-size       : 14px;
+    line-height     : 1.8;
+}
+
+.pied-titre {
+    font-size       : 16px;
+    font-weight     : bold;
+    color           : var(--primaire);
+    margin-bottom   : 15px;
+}
+
+.pied-liens {
+    list-style      : none;
+}
+
+.pied-liens li {
+    margin-bottom   : 10px;
+}
+
+.pied-liens a {
+    color           : var(--texte-secondaire);
+    font-size       : 14px;
+    transition      : color 0.3s;
+}
+
+.pied-liens a:hover {
+    color           : var(--primaire);
+}
+
+.pied-bas {
+    border-top      : 1px solid #333;
+    padding-top     : 20px;
+    text-align      : center;
+    color           : var(--texte-secondaire);
+    font-size       : 13px;
+}
+
+/* ============================================================
+   PAGE DÉTAIL D'UN BIEN
+   ============================================================ */
+
+/* Entête */
+.detail-entete {
+    background-color : var(--secondaire);
+    padding          : 30px 0;
+}
+
+.detail-retour {
+    color            : var(--primaire);
+    font-size        : 15px;
+}
+
+.detail-retour:hover {
+    color            : var(--primaire-fonce);
+}
+
+/* Grille principale */
+.detail-grille {
+    display                : grid;
+    grid-template-columns  : 1fr 1fr;
+    gap                    : 40px;
+    align-items            : start;
+}
+
+/* Photo principale */
+.detail-photo-principale {
+    width            : 100%;
+    height           : 350px;
+    object-fit       : cover;
+    border-radius    : var(--rayon);
+    margin-bottom    : 15px;
+    display          : block;
+}
+
+/* Photo vide (pas de photo) */
+.detail-photo-vide {
+    width            : 100%;
+    height           : 350px;
+    background-color : var(--clair);
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    font-size        : 80px;
+    border-radius    : var(--rayon);
+    margin-bottom    : 15px;
+}
+
+/* Galerie miniatures */
+.detail-galerie {
+    display                : grid;
+    grid-template-columns  : repeat(4, 1fr);
+    gap                    : 10px;
+}
+
+.detail-miniature {
+    width            : 100%;
+    height           : 80px;
+    object-fit       : cover;
+    border-radius    : var(--rayon);
+    cursor           : pointer;
+    border           : 2px solid transparent;
+    transition       : border-color 0.3s;
+}
+
+.detail-miniature:hover {
+    border-color     : var(--primaire);
+}
+
+/* Titre */
+.detail-titre {
+    font-size        : 28px;
+    color            : var(--secondaire);
+    margin-bottom    : 10px;
+    margin-top       : 10px;
+}
+
+/* Adresse */
+.detail-adresse {
+    color            : var(--texte-secondaire);
+    margin-bottom    : 20px;
+    font-size        : 15px;
+}
+
+/* Prix */
+.detail-prix {
+    font-size        : 28px;
+    font-weight      : bold;
+    color            : var(--primaire);
+    margin-bottom    : 25px;
+}
+
+.detail-prix-unite {
+    font-size        : 16px;
+    color            : var(--texte-secondaire);
+    font-weight      : normal;
+}
+
+/* Caractéristiques */
+.detail-caracteristiques {
+    background-color : var(--clair);
+    border-radius    : var(--rayon);
+    padding          : 20px;
+    margin-bottom    : 25px;
+}
+
+.detail-caracteristiques h3 {
+    margin-bottom    : 15px;
+    color            : var(--secondaire);
+    font-size        : 18px;
+}
+
+.detail-carac-grille {
+    display                : grid;
+    grid-template-columns  : 1fr 1fr;
+    gap                    : 15px;
+}
+
+.detail-carac-label {
+    color            : var(--texte-secondaire);
+    font-size        : 13px;
+    margin-bottom    : 3px;
+}
+
+.detail-carac-valeur {
+    font-weight      : bold;
+    color            : var(--secondaire);
+    font-size        : 15px;
+}
+
+.detail-carac-valeur.disponible {
+    color            : var(--succes);
+}
+
+
+
+/* ============================================================
+   RESPONSIVE DETAIL BIEN
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE (MOBILE)
+   ============================================================ */
+@media (max-width: 768px) {
+
+    .nav-liens {
+        display         : none;
+        flex-direction  : column;
+        position        : absolute;
+        top             : 60px;
+        left            : 0;
+        right           : 0;
+        background-color: var(--secondaire);
+        padding         : 20px;
+        gap             : 15px;
+    }
+
+    .nav-liens.ouvert {
+        display         : flex;
+    }
+
+    .nav-hamburger {
+        display         : flex;
+    }
+
+    .hero-titre {
+        font-size       : 32px;
+    }
+
+    .apropos-grille,
+    .contact-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grille,
+    .biens-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .apropos-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pied-grille {
+        grid-template-columns: 1fr;
+    }
+
+        .detail-grille {
+        grid-template-columns : 1fr;
+    }
+
+    .detail-galerie {
+        grid-template-columns : repeat(3, 1fr);
+    }
+
+    .detail-titre {
+        font-size        : 22px;
+    }
+
+    .detail-prix {
+        font-size        : 22px;
+    }
+}

@@ -1,0 +1,319 @@
+/* ============================================================
+    Authentification login et register
+   ============================================================ */
+
+.auth-body {
+    margin           : 0;
+    padding          : 0;
+    min-height       : 100vh;
+    background-color : var(--clair);
+}
+
+/* ============================================================
+   LAYOUT DEUX PANNEAUX
+   ============================================================ */
+.auth-conteneur {
+    display          : grid;
+    grid-template-columns : 1fr 1fr;
+    min-height       : 100vh;
+}
+
+/* ============================================================
+   PANNEAU GAUCHE
+   ============================================================ */
+.auth-panneau-gauche {
+    background-color : var(--secondaire);
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    padding          : 60px 50px;
+    position         : relative;
+    overflow         : hidden;
+}
+
+.auth-panneau-gauche::before {
+    content          : '';
+    position         : absolute;
+    top              : -100px;
+    right            : -100px;
+    width            : 300px;
+    height           : 300px;
+    border-radius    : 50%;
+    background-color : rgba(201, 168, 76, 0.1);
+}
+
+.auth-panneau-gauche::after {
+    content          : '';
+    position         : absolute;
+    bottom           : -80px;
+    left             : -80px;
+    width            : 250px;
+    height           : 250px;
+    border-radius    : 50%;
+    background-color : rgba(201, 168, 76, 0.08);
+}
+
+.auth-panneau-contenu {
+    position         : relative;
+    z-index          : 1;
+    max-width        : 400px;
+}
+
+.auth-panneau-logo {
+    font-size        : 28px;
+    font-weight      : bold;
+    color            : var(--primaire);
+    margin-bottom    : 30px;
+    letter-spacing   : 1px;
+}
+
+.auth-panneau-titre {
+    font-size        : 26px;
+    color            : var(--blanc);
+    margin-bottom    : 15px;
+    line-height      : 1.4;
+}
+
+.auth-panneau-texte {
+    color            : var(--texte-secondaire);
+    font-size        : 15px;
+    line-height      : 1.8;
+    margin-bottom    : 40px;
+}
+
+/* Stats */
+.auth-panneau-stats {
+    display          : grid;
+    grid-template-columns : repeat(3, 1fr);
+    gap              : 20px;
+    margin-top       : 40px;
+}
+
+.auth-stat {
+    text-align       : center;
+    padding          : 15px 10px;
+    border-radius    : var(--rayon);
+    background-color : rgba(255, 255, 255, 0.05);
+    border           : 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.auth-stat-nombre {
+    font-size        : 28px;
+    font-weight      : bold;
+    color            : var(--primaire);
+    line-height      : 1;
+    margin-bottom    : 5px;
+}
+
+.auth-stat-label {
+    font-size        : 11px;
+    color            : var(--texte-secondaire);
+    text-transform   : uppercase;
+    letter-spacing   : 0.5px;
+}
+
+/* Avantages */
+.auth-avantages {
+    display          : flex;
+    flex-direction   : column;
+    gap              : 15px;
+    margin-top       : 30px;
+}
+
+.auth-avantage {
+    display          : flex;
+    align-items      : center;
+    gap              : 12px;
+    color            : var(--blanc);
+    font-size        : 14px;
+}
+
+.auth-avantage i {
+    color            : var(--primaire);
+    font-size        : 16px;
+    width            : 20px;
+    flex-shrink      : 0;
+}
+
+/* ============================================================
+   PANNEAU DROIT
+   ============================================================ */
+.auth-panneau-droit {
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    padding          : 60px 50px;
+    background-color : var(--blanc);
+}
+
+.auth-formulaire-conteneur {
+    width            : 100%;
+    max-width        : 420px;
+}
+
+.auth-formulaire-entete {
+    margin-bottom    : 35px;
+}
+
+.auth-formulaire-titre {
+    font-size        : 28px;
+    font-weight      : bold;
+    color            : var(--secondaire);
+    margin-bottom    : 8px;
+}
+
+.auth-formulaire-sous-titre {
+    color            : var(--texte-secondaire);
+    font-size        : 15px;
+}
+
+/* ============================================================
+   FORMULAIRE
+   ============================================================ */
+.auth-form {
+    display          : flex;
+    flex-direction   : column;
+    gap              : 20px;
+}
+
+.auth-form-grille {
+    display          : grid;
+    grid-template-columns : 1fr 1fr;
+    gap              : 15px;
+}
+
+.auth-label {
+    display          : block;
+    font-size        : 13px;
+    font-weight      : bold;
+    color            : var(--secondaire);
+    margin-bottom    : 6px;
+}
+
+.auth-label i {
+    color            : var(--primaire);
+    margin-right     : 5px;
+}
+
+.auth-input {
+    width            : 100%;
+    padding          : 13px 15px;
+    border           : 1px solid var(--bordure);
+    border-radius    : var(--rayon);
+    font-size        : 15px;
+    font-family      : var(--police);
+    color            : var(--texte);
+    background-color : var(--blanc);
+    transition       : border-color 0.3s, box-shadow 0.3s;
+    outline          : none;
+    box-sizing       : border-box;
+}
+
+.auth-input:focus {
+    border-color     : var(--primaire);
+    box-shadow       : 0 0 0 3px rgba(201, 168, 76, 0.15);
+}
+
+/* Input avec bouton voir mot de passe */
+.auth-input-groupe {
+    position         : relative;
+}
+
+.auth-input-groupe .auth-input {
+    padding-right    : 45px;
+}
+
+.auth-voir-pwd {
+    position         : absolute;
+    right            : 12px;
+    top              : 50%;
+    transform        : translateY(-50%);
+    background       : none;
+    border           : none;
+    cursor           : pointer;
+    color            : var(--texte-secondaire);
+    font-size        : 15px;
+    padding          : 5px;
+    transition       : color 0.2s;
+}
+
+.auth-voir-pwd:hover {
+    color            : var(--primaire);
+}
+
+/* Bouton submit */
+.auth-bouton {
+    padding          : 14px;
+    font-size        : 16px;
+    margin-top       : 5px;
+    letter-spacing   : 0.5px;
+}
+
+/* ============================================================
+   LIENS
+   ============================================================ */
+.auth-liens {
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    gap              : 8px;
+    margin-top       : 25px;
+    font-size        : 14px;
+    color            : var(--texte-secondaire);
+}
+
+.auth-lien {
+    color            : var(--primaire);
+    font-weight      : bold;
+    transition       : color 0.2s;
+}
+
+.auth-lien:hover {
+    color            : var(--primaire-fonce);
+}
+
+.auth-retour {
+    text-align       : center;
+    margin-top       : 20px;
+}
+
+.auth-lien-retour {
+    color            : var(--texte-secondaire);
+    font-size        : 13px;
+    transition       : color 0.2s;
+}
+
+.auth-lien-retour:hover {
+    color            : var(--primaire);
+}
+
+.auth-lien-retour i {
+    margin-right     : 5px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+
+    .auth-conteneur {
+        grid-template-columns : 1fr;
+    }
+
+    .auth-panneau-gauche {
+        padding      : 40px 30px;
+        min-height   : auto;
+    }
+
+    .auth-panneau-stats {
+        grid-template-columns : repeat(3, 1fr);
+    }
+
+    .auth-panneau-droit {
+        padding      : 40px 25px;
+    }
+
+    .auth-form-grille {
+        grid-template-columns : 1fr;
+    }
+}
